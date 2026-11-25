@@ -5,7 +5,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'Oblicua RFID',
+  title: 'Oblicua Stock',
   tagline: 'Manual de uso — App móvil y plataforma web de inventarios RFID',
   favicon: 'img/favicon.png',
 
@@ -50,9 +50,9 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'Oblicua RFID',
+      title: 'Oblicua Stock',
       logo: {
-        alt: 'Oblicua RFID',
+        alt: 'Oblicua Stock',
         src: 'img/icon-mark.png',
       },
       items: [
@@ -70,7 +70,7 @@ const config: Config = {
         {
           title: 'Documentación',
           items: [
-            {label: '¿Qué es Oblicua RFID?', to: '/docs/intro'},
+            {label: '¿Qué es Oblicua Stock?', to: '/docs/intro'},
             {label: 'Flujo de trabajo', to: '/docs/flujo-de-trabajo'},
             {label: 'App móvil', to: '/docs/app-movil/inicio-de-sesion'},
             {label: 'Plataforma web', to: '/docs/plataforma-web/inicio-de-sesion'},

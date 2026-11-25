@@ -31,7 +31,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title="Manual de uso"
-      description="Manual de uso de la app móvil y la plataforma web de Oblicua RFID.">
+      description="Manual de uso de la app móvil y la plataforma web de Oblicua Stock.">
       <HomepageHeader />
       <main>
         <HomepageFeatures />

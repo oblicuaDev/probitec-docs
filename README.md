@@ -1,6 +1,6 @@
-# Oblicua RFID — Documentación
+# Oblicua Stock — Documentación
 
-Manual de uso de la app móvil (TC22) y la plataforma web de Oblicua RFID, para presentación a cliente y capacitación de usuarios. Construido con [Docusaurus](https://docusaurus.io/).
+Manual de uso de la app móvil (TC22) y la plataforma web de Oblicua Stock, para presentación a cliente y capacitación de usuarios. Construido con [Docusaurus](https://docusaurus.io/).
 
 ## Installation
 

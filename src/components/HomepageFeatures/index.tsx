@@ -13,7 +13,7 @@ type FeatureItem = {
 
 const FeatureList: FeatureItem[] = [
   {
-    title: '¿Qué es Oblicua RFID?',
+    title: '¿Qué es Oblicua Stock?',
     description: (
       <>
         Cómo se relacionan la app móvil y la plataforma web, y qué significa cada
