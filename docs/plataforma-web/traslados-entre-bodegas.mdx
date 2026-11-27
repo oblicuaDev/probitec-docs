@@ -11,7 +11,7 @@ Investigamos la API de Siigo a fondo (documentación oficial + pruebas directas 
 
 ## Por qué importa
 
-Cuando se mueve mercancía físicamente de una bodega a otra sin dejar ningún registro, el conteo RFID de la bodega de origen muestra un **faltante** y el de la bodega de destino muestra un **sobrante** — aunque no exista ningún problema real de inventario. Registrar el traslado aquí permite explicar esas dos diferencias como lo que realmente son, en vez de tratarlas como pérdidas o descuadres.
+Cuando se mueve mercancía físicamente de una bodega a otra sin dejar ningún registro, el conteo de la bodega de origen muestra un **faltante** y el de la bodega de destino muestra un **sobrante** — aunque no exista ningún problema real de inventario. Registrar el traslado aquí permite explicar esas dos diferencias como lo que realmente son, en vez de tratarlas como pérdidas o descuadres.
 
 ## Cargar una nota de traslado (recomendado)
 
@@ -42,11 +42,11 @@ Al guardar, queda en el **Historial de traslados** de esta misma pantalla, con e
 
 ## Usarlo para resolver una diferencia
 
-En [Gestión de diferencias](/docs/plataforma-web/gestion-de-diferencias), el **Conciliador** tiene el botón **"Justificar con traslado"**. Al usarlo:
+En [Gestión de diferencias](/docs/plataforma-web/gestion-de-diferencias), el **Conciliador** tiene el botón **"Justificar con traslado"**. El traslado se agrega como un **soporte** más de la diferencia (+ en la bodega destino, − en la de origen), así que puede combinarse con facturas o compras. Al usarlo:
 
 1. Se muestra la lista de traslados **Disponibles** (los que todavía no se han usado).
 2. Se elige el que corresponde a esa diferencia (mismo producto/cantidad/bodegas).
-3. La diferencia queda marcada como **Trasladada** — ya no cuenta como una diferencia real — y el traslado pasa a estado **Usado**, para que no pueda reutilizarse en otra diferencia.
+3. Si con el traslado el saldo de la diferencia llega a 0, queda **Trasladada** — ya no cuenta como una diferencia real —; si no, sigue **Pendiente** con el saldo que falta. El traslado pasa a estado **Usado**.
 
 :::note
 Un mismo traslado normalmente resuelve **dos** diferencias (el faltante en la bodega de origen y el sobrante en la de destino) — aplícalo una vez sobre cada una.

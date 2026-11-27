@@ -7,7 +7,11 @@ import { Captura } from '@site/src/components/Captura';
 
 # Ajustes de inventario
 
-Se usa cuando una diferencia **no puede** sustentarse con una factura, nota crédito, compra, ajuste de Siigo, nota de ensamble o traslado, y hay que corregir el inventario. El ajuste se puede registrar también en Siigo.
+Se usa para la parte de una diferencia que **no pudo** sustentarse con facturas, notas crédito, compras, ajustes de Siigo, notas de ensamble o traslados (el **saldo**), y hay que corregir el inventario. El ajuste se puede registrar también en Siigo.
+
+:::info El ajuste es por el saldo
+El ajuste cubre **solo el saldo**: la diferencia menos lo que ya está cubierto con soportes (ver [Conciliar con varios soportes](/docs/plataforma-web/gestion-de-diferencias#conciliar-con-varios-soportes)). Ejemplo: diferencia **+15**, soportes por **−5** (5 facturas de venta) y no aparece la factura de compra → el saldo es **+20** y el ajuste es por +20. Si la diferencia ya está cubierta (saldo 0), no hay nada que ajustar.
+:::
 
 <Captura web src="/img/plataforma-web/25-ajustes-de-inventario-v10x.png" alt="Formulario de ajuste de inventario con el adjunto de autorización opcional y el historial" pie="Ajustes de inventario" />
 
@@ -18,7 +22,7 @@ Se usa cuando una diferencia **no puede** sustentarse con una factura, nota cré
 
 ## Registrar un ajuste
 
-1. Llegar aquí desde **"Ajuste de inventario"** en [Gestión de diferencias](/docs/plataforma-web/gestion-de-diferencias) (la diferencia queda pre-seleccionada).
+1. Llegar aquí desde **"Ajuste de inventario"** / **"Ajustar saldo"** en [Gestión de diferencias](/docs/plataforma-web/gestion-de-diferencias) (la diferencia queda pre-seleccionada). El recuadro muestra la diferencia, lo cubierto con soportes y **cuántas unidades se ajustan**.
 2. Elegir el **motivo**.
 3. Indicar el **responsable**.
 4. Escribir la **justificación** (mínimo 10 caracteres) y, si hace falta, observaciones adicionales.
@@ -26,7 +30,7 @@ Se usa cuando una diferencia **no puede** sustentarse con una factura, nota cré
 6. Dejar marcada **"Registrar también en Siigo"** (ver abajo) e indicar el **costo total** de las unidades ajustadas.
 7. Pulsar **"Registrar ajuste"**.
 
-La diferencia queda marcada como **Ajustada**.
+La diferencia queda marcada como **Ajustada** y **congelada**: ya no se le pueden agregar ni quitar soportes.
 
 ## Registro en Siigo
 
@@ -34,8 +38,8 @@ Con **"Registrar también en Siigo"** marcado, el ajuste se crea en Siigo como u
 
 | Diferencia | En Siigo |
 |---|---|
-| **Faltante** | **Sale** la cantidad faltante de la bodega. |
-| **Sobrante** | **Entra** la cantidad sobrante a la bodega. |
+| Saldo **negativo** (faltan unidades) | **Sale** esa cantidad de la bodega. |
+| Saldo **positivo** (sobran unidades) | **Entra** esa cantidad a la bodega. |
 
 - La contrapartida contable es la cuenta **531010** y el tercero es PROBITEC SAS.
 - Siigo exige el **costo total** de las unidades ajustadas (mayor que cero); el formulario lo pide antes de enviar.
@@ -61,6 +65,6 @@ El ajuste queda registrado permanentemente en la auditoría y **no puede reverti
 
 ## Historial de ajustes
 
-Debajo del formulario hay un listado de todos los ajustes ya registrados (fecha, diferencia, producto, motivo, responsable, justificación, **Autorización** y **Siigo**: el número «A-…» o el estado del envío), con su propio **filtro por rango de fechas** y **filtro por bodega** (la bodega del conteo que originó el ajuste) para revisar un periodo o una bodega específicos.
+Debajo del formulario hay un listado de todos los ajustes ya registrados (fecha, diferencia, producto, **cantidad ajustada** —con la diferencia completa debajo cuando el ajuste fue solo por el saldo—, motivo, responsable, justificación, **Autorización** y **Siigo**: el número «A-…» o el estado del envío), con su propio **filtro por rango de fechas** y **filtro por bodega** (la bodega del conteo que originó el ajuste) para revisar un periodo o una bodega específicos.
 
 En la columna **Autorización**, el botón **"Ver"** abre el documento adjunto (si se cargó uno al registrar el ajuste); si no se adjuntó nada, muestra «—».

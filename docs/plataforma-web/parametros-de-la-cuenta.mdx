@@ -14,6 +14,17 @@ Ajustes que aplican a toda la cuenta: qué código llevan las etiquetas y qué m
 
 <Captura web src="/img/plataforma-web/21-parametros-de-la-cuenta-v10x.png" alt="Pantalla de parámetros de la cuenta con la sección Orígenes de conteo" pie="Parámetros de la cuenta" />
 
+## Integración con WMS
+
+Cuando el cliente tiene un WMS (por ejemplo, el de Oblicua), los dos sistemas se comunican por la API y los webhooks de [Integraciones](/docs/plataforma-web/integraciones). Aquí se marca **«Hay un WMS integrado»** y se elige quién es la **fuente principal** de la información de inventario:
+
+| Fuente principal | Qué pasa |
+|---|---|
+| **Oblicua Stock** | Los documentos (facturas, notas crédito, compras, ajustes) siguen llegando de Siigo. El WMS consulta la API y recibe los avisos. |
+| **El WMS** | La [sincronización con Siigo](/docs/plataforma-web/sincronizacion) se **suspende**, también la nocturna. Las compras, ventas, traslados y productos llegan del WMS por la API. En [Ajustes de inventario](/docs/plataforma-web/ajustes-de-inventario), «Registrar también en Siigo» queda desmarcado por defecto: el WMS recibe el ajuste y lo lleva a la contabilidad. |
+
+Así no se integra dos veces lo mismo (Siigo y el WMS a la vez), lo que duplicaría los movimientos.
+
 ## Orígenes de conteo
 
 Decide con qué métodos puede contar el operario desde el móvil al [elegir la bodega](/docs/app-movil/seleccion-de-bodega):

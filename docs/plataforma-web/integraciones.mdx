@@ -1,0 +1,67 @@
+---
+sidebar_position: 10.6
+title: Integraciones (webhooks y API)
+---
+
+# Integraciones (webhooks y API)
+
+Conecta Oblicua Stock con otros sistemas, como el WMS de Oblicua o el software del cliente. Está en **Configuración → Integraciones** y **solo el Administrador** la ve. Funciona igual que en Oblicua CRM.
+
+- **Webhooks**: Oblicua Stock avisa al otro sistema cuando pasa algo. Envía un mensaje firmado con los datos del conteo, la diferencia, el ajuste o el documento.
+- **API**: el otro sistema consulta existencias, conteos y diferencias, y registra compras, ventas, recepciones y traslados, que la [conciliación](/docs/plataforma-web/gestion-de-diferencias#conciliar-con-varios-soportes) usa como soportes.
+
+La pantalla tiene cuatro pestañas.
+
+## Webhooks
+
+**«Crear destino»** pide:
+
+- un **nombre**;
+- la **URL** del sistema que recibe (siempre `https://`);
+- los **eventos** que quiere recibir.
+
+| Evento | Cuándo se envía |
+|---|---|
+| Conteo recibido | Llega un conteo desde la app. |
+| Conteo cerrado | Un supervisor cierra el conteo. |
+| Cambio de estado de una diferencia | Una diferencia queda justificada, ajustada, trasladada, omitida, sin soporte o vuelve a pendiente. |
+| Ajuste de inventario | Se registra un ajuste por el saldo de una diferencia. |
+| Traslado registrado | Se registra un traslado entre bodegas. |
+| Documento nuevo | Entra un documento, sincronizado de Siigo o recibido por la API. |
+| Producto nuevo | Se agrega un producto al catálogo. |
+
+En cada destino:
+
+- **Enviar prueba** manda un evento de prueba.
+- **Secreto de firma** muestra la clave con la que el receptor comprueba que el mensaje viene de Oblicua Stock. También se puede **rotar**.
+- **Envíos** abre el registro de ese destino.
+
+Si el receptor no responde, se reintenta a los 1 min, 5 min, 30 min, 2 h y 6 h.
+
+## Registro de envíos
+
+Cada aviso enviado, con su estado (**Pendiente**, **Entregado** o **Fallido**), los intentos y la respuesta del receptor. Al hacer clic en una fila se ven el mensaje completo y el error, y en los fallidos el botón **«Reintentar»**.
+
+## Llaves de la API
+
+Muestra la **URL base** de la API y las llaves creadas. **«Crear llave»** pide un nombre y los permisos:
+
+- leer bodegas;
+- leer productos;
+- consultar existencias;
+- leer conteos;
+- leer diferencias;
+- leer ajustes;
+- registrar documentos.
+
+:::caution La llave se muestra una sola vez
+Cópiala al crearla y entrégala solo a quien administra el otro sistema. Si se pierde, revócala y crea otra. Una llave deja de funcionar si se **revoca**, o si quien la creó deja de ser administrador o se desactiva.
+:::
+
+## Registro de la API
+
+Cada petición que hizo el otro sistema: fecha, ruta, respuesta y llave usada. Sirve para revisar errores de la integración. Los datos enviados no se guardan.
+
+:::info Para quien programa la integración
+La referencia técnica (rutas, formatos, firma de los webhooks y ejemplos) está en el documento **«Oblicua Stock — API y webhooks»** (`probitec/docs/api-webhooks.md`).
+:::

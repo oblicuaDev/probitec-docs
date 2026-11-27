@@ -31,7 +31,8 @@ El Conciliador ve el botón como **«Listo para cierre (supervisor)»**: el cier
 
 - **Filtros**: Todos, Pendientes, Faltantes, Sobrantes, Sin justificar, Justificadas, Trasladadas, Ajustadas, Omitidas.
 - **Filtro por rango de fechas**, para acotar el análisis a un periodo.
-- Cada diferencia muestra producto, tipo (faltante o sobrante), cantidad en unidades, documento sugerido (si lo hay) y estado.
+- Cada diferencia muestra producto, tipo (faltante o sobrante), cantidad en unidades, soporte sugerido (si lo hay) y estado.
+- Cuando ya tiene soportes, se ve también **«Cubierto +X con N soportes · Saldo Y»**: el saldo es lo que todavía falta por explicar.
 
 <Captura web src="/img/plataforma-web/05-gestion-de-diferencias.png" alt="Lista de diferencias con sus acciones" pie="Gestión de diferencias" />
 
@@ -43,15 +44,39 @@ Al llegar un conteo, el servidor lo compara automáticamente:
 - **Encontrado**: las etiquetas leídas convertidas a unidades (empaques y [unidades de agrupación](/docs/plataforma-web/unidades-de-agrupacion)).
 - Se comparan los productos leídos y todos los productos **rotulados con RFID** que deberían estar en la bodega.
 
+## Conciliar con varios soportes
+
+Una diferencia casi nunca se explica con un solo documento. Cada soporte suma o resta según lo que hizo con la mercancía de esa bodega:
+
+| Soporte | Efecto |
+|---|---|
+| Compra | **+** (entró mercancía) |
+| Nota crédito | **+** (devolvieron mercancía) |
+| Factura de venta | **−** (salió mercancía) |
+| Ajuste de inventario de Siigo / nota de ensamble | **+** o **−** según cada línea |
+| Traslado | **+** en la bodega destino, **−** en la de origen |
+
+**Ejemplo.** La bodega tenía 100 unidades (inventario inicial). Durante la semana se compraron 20 y se vendieron 5, en 5 facturas de una unidad. El conteo encuentra 115 → la diferencia es **+15** (sobrante). Se concilia con la compra (+20) y las 5 facturas (−1 cada una): +20 − 5 = **+15**, saldo **0**, y la diferencia queda **Justificada**. La compra sola (+20) **no** la justifica: dejaría un saldo de −5.
+
+Si no hay soporte para todo, lo que queda (el **saldo**) se corrige con un [ajuste de inventario](/docs/plataforma-web/ajustes-de-inventario) **solo por el saldo**. En el ejemplo, sin la factura de compra el saldo sería +20 y ese es el ajuste.
+
 ## Cómo resolver una diferencia
 
-- **"Cruce automático"** → vincula de una vez las diferencias que cuadran con los movimientos de inventario de esa bodega: facturas (restan), notas crédito y compras (suman) y ajustes de inventario sincronizados de Siigo, más las [notas de ensamble](/docs/plataforma-web/notas-de-ensamble) registradas en Oblicua.
-- **"Vincular sugerido"** / **"Justificar"** → la deja **Justificada** con un documento soporte.
-- **"Justificar con traslado"** → la deja **Trasladada** con un traslado registrado en [Traslados entre bodegas](/docs/plataforma-web/traslados-entre-bodegas).
+- **"Cruce automático"** → a cada diferencia le vincula **todos** los movimientos de inventario de su producto **en esa bodega** dentro del periodo del conteo (desde el último cierre o la carga del inventario inicial hasta el fin del conteo): facturas (restan), notas crédito y compras (suman), ajustes de inventario de Siigo y [notas de ensamble](/docs/plataforma-web/notas-de-ensamble). Si la suma cuadra, la diferencia queda **Justificada**; si no, queda **Pendiente** con el saldo a la vista. Los movimientos que Siigo trae **sin bodega** no se vinculan solos: se eligen a mano en «Conciliar».
+- **"Conciliar"** → abre la ventana de soportes de la diferencia:
+  - arriba, **Diferencia · Cubierto con soportes · Ajustado · Saldo**;
+  - **Soportes vinculados**, cada uno con su cantidad con signo y una **X** para quitarlo;
+  - **Movimientos de inventario disponibles** del producto en la bodega, con casillas. Al marcar varios se ve **en cuánto quedaría el saldo** antes de agregarlos. Por defecto se listan los del periodo del conteo; **«Ver también los de fuera del periodo»** muestra el resto;
+  - **Agregar un documento sin movimiento de inventario**: para un documento sincronizado que no trae líneas de inventario, se indica cuántas unidades explica (+ entran, − salen);
+  - con saldo distinto de 0, **«Ajustar saldo»** lleva al ajuste de inventario con la diferencia ya seleccionada.
+- **"Agregar sugerido"** → agrega como soporte el movimiento con mejor puntaje (del mismo producto y bodega, con el signo que reduce el saldo).
+- **"Justificar con traslado"** → agrega un traslado registrado en [Traslados entre bodegas](/docs/plataforma-web/traslados-entre-bodegas) como soporte (+ en la bodega destino, − en la de origen). Si con él el saldo queda en 0, la diferencia queda **Trasladada**.
 - **"Corregir cantidad"** → corrige lo contado (por ejemplo, apareció una caja escondida), con comentario obligatorio.
 - **"Omitir"** → retira el producto del conteo (al cerrar se conserva lo esperado), con comentario obligatorio.
 - **"Sin soporte"** → no hay documento ni traslado que la explique: queda **No justificada**, con comentario obligatorio. El Supervisor la resuelve con un [ajuste de inventario](/docs/plataforma-web/ajustes-de-inventario).
 
 <Captura web src="/img/plataforma-web/06-diferencia-sin-soporte.png" alt="Ventana para marcar una diferencia sin soporte" pie="«Sin soporte» pide un comentario obligatorio" />
+
+Una diferencia con ajuste de inventario queda **congelada**: sus soportes ya no se pueden cambiar.
 
 Todas las acciones quedan en la auditoría con su comentario. Mientras quede alguna diferencia **Pendiente**, el conteo no se puede [cerrar](/docs/plataforma-web/cierre-de-inventario).
