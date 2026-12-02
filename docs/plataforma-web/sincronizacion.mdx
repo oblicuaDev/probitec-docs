@@ -30,7 +30,11 @@ La misma información se trae sola **todas las noches a las 2:00 a. m. (hora de 
 
 La ejecución nocturna solo **trae los documentos**: para que esos movimientos justifiquen diferencias ya existentes, pulsa el botón, que además ejecuta el **cruce automático**. Úsalo también si necesitas ver un movimiento de Siigo antes de la noche.
 
-Cada documento queda como **movimientos de inventario** (producto, cantidad con signo, bodega y fecha), que el **cruce automático** usa para justificar diferencias en [Gestión de diferencias](/docs/plataforma-web/gestion-de-diferencias). Al terminar, la pantalla ejecuta ese cruce y muestra un resumen: cuántas facturas, notas crédito, ajustes y compras llegaron, cuántos movimientos se registraron y cuántas diferencias se vincularon solas.
+Cada documento queda como **movimientos de inventario** (producto, cantidad con signo, bodega y fecha), que el **cruce automático** usa para justificar diferencias en [Gestión de diferencias](/docs/plataforma-web/gestion-de-diferencias). Al terminar, la pantalla ejecuta ese cruce y muestra un resumen: cuántas facturas, notas crédito, ajustes y compras llegaron, cuántos movimientos se registraron y cuántas diferencias quedaron cuadradas con sus movimientos.
+
+:::info Si el WMS es la fuente principal
+Cuando en [Parámetros de la cuenta](/docs/plataforma-web/parametros-de-la-cuenta#integración-con-wms) se marca al **WMS** como fuente principal, la sincronización con Siigo se **suspende** (la manual y la nocturna) y la pantalla lo avisa. Los documentos llegan entonces por la API de [Integraciones](/docs/plataforma-web/integraciones).
+:::
 
 :::note Lo que Siigo no entrega
 Siigo no permite consultar por su API los **traslados entre bodegas** ni las **notas de ensamble**. Se registran en Oblicua: ver [Traslados entre bodegas](/docs/plataforma-web/traslados-entre-bodegas) y [Notas de ensamble](/docs/plataforma-web/notas-de-ensamble).
