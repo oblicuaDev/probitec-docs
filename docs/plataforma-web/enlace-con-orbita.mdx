@@ -1,0 +1,94 @@
+---
+sidebar_position: 10.7
+title: Enlace con Órbita WMS (los dos lados)
+---
+
+import { Captura } from '@site/src/components/Captura';
+
+# Enlace con Órbita WMS (los dos lados)
+
+Oblicua Stock y **Órbita** (el WMS de Oblicua) son productos independientes. Cada uno tiene sus usuarios, sus licencias y su propio inicio de sesión. Si el cliente contrata solo Stock, usa solo Stock. Si contrata los dos, **enlaza una cuenta de cada producto** una sola vez, y desde ahí trabajan juntos:
+
+| Sentido | Qué viaja | Cómo llega |
+|---|---|---|
+| **Órbita → Stock** | Recepciones, salidas y llegadas de traslados, despachos de pedidos y sus reversas | Como **documentos** `ORB-…`, que la [conciliación](/docs/plataforma-web/gestion-de-diferencias) usa como soportes. Se envían solos cada minuto. |
+| **Stock → Órbita** | Los **ajustes de inventario** registrados en una diferencia | **Pendientes de aprobar** en Órbita. Órbita mueve su inventario solo al aprobarlos. |
+
+**Órbita es la fuente principal del inventario.** Mientras dure el enlace, Stock no sincroniza ni escribe en Siigo: Órbita es la que se integra con la contabilidad.
+
+Esta página muestra lo que se hace en cada producto. La parte de Stock también está en [Integraciones → Órbita WMS](/docs/plataforma-web/integraciones#órbita-wms).
+
+## Requisitos
+
+- En Stock, la empresa tiene el [módulo](/docs/empresas-y-modulos) **Enlace con Órbita WMS**, que activa el soporte de Oblicua.
+- En Stock, un **Administrador**. En Órbita, alguien con el permiso **Administrar integraciones**.
+- Los productos tienen el **mismo código** en los dos sistemas: el código de Stock es el SKU de Órbita.
+
+## 1. Generar la llave (en Stock)
+
+Configuración → Integraciones → **Órbita WMS** → **Generar llave de enlace**. La llave empieza por `ostk_` y se muestra **una sola vez**: cópiala.
+
+<Captura web src="/img/plataforma-web/50-orbita-llave-de-enlace.png" alt="Pestaña Órbita WMS de Stock con la llave de enlace" pie="Stock: llave de enlace" />
+
+## 2. Enlazar (en Órbita)
+
+En Órbita: menú de usuario → **Configuración general → Integraciones**. En la categoría **Inventario** está la tarjeta **Oblicua Stock**.
+
+<Captura web src="/img/plataforma-web/52-orbita-tarjeta-sin-enlazar.png" alt="Tarjeta Oblicua Stock en Integraciones de Órbita" pie="Órbita: tarjeta Oblicua Stock" />
+
+Pulsa **Enlazar**, pega la llave y confirma. Órbita comprueba la llave con Stock, guarda la llave cifrada y empareja las bodegas que tienen el mismo código o el mismo nombre. La tarjeta queda **Enlazada**, con la cuenta de Stock y cuántos documentos se han enviado.
+
+<Captura web src="/img/plataforma-web/53-orbita-tarjeta-enlazada.png" alt="Tarjeta Oblicua Stock enlazada" pie="Órbita: cuenta enlazada" />
+
+Botones de la tarjeta:
+
+- **Bodegas:** empareja cada bodega de Órbita con la de Stock. Los movimientos de una bodega **sin pareja** no se envían: quedan con error hasta que se le asigne una, y entonces se reintentan solos.
+- **Enviar ahora:** envía de inmediato lo pendiente, sin esperar al envío automático.
+- **Reintentar:** aparece si hay envíos con error.
+- **Desenlazar:** corta el enlace en los dos lados.
+
+<Captura web src="/img/plataforma-web/54-orbita-bodegas.png" alt="Modal de emparejamiento de bodegas" pie="Órbita: bodegas emparejadas" />
+
+En Stock, la pestaña Órbita WMS pasa a **Enlazada** y la [fuente principal](/docs/plataforma-web/parametros-de-la-cuenta#integración-con-wms) queda fija en «El WMS».
+
+<Captura web src="/img/plataforma-web/51-orbita-enlazada.png" alt="Pestaña Órbita WMS de Stock enlazada" pie="Stock: cuenta enlazada" />
+
+## 3. Movimientos de Órbita en la conciliación (en Stock)
+
+Cada movimiento de inventario de Órbita llega como documento con número `ORB-…`. Por ejemplo, el traslado TR-0001 llega como `ORB-STO-TR-0001-…`. Un mismo documento nunca se registra dos veces.
+
+Los traslados viajan **en tránsito**: la salida del origen llega al crear el traslado, y la entrada al destino llega cuando Órbita cierra la recepción.
+
+En **Validación documental**, Stock **sugiere** el documento de Órbita como soporte de la diferencia que explica. Un clic la deja justificada.
+
+<Captura web src="/img/plataforma-web/55-stock-sugerencia-orbita.png" alt="Validación documental con la sugerencia del documento de Órbita" pie="Stock: el traslado de Órbita explica el faltante" />
+
+## 4. Ajustes de Stock en Órbita
+
+Cuando en Stock se registra un [ajuste de inventario](/docs/plataforma-web/ajustes-de-inventario), el ajuste viaja a Órbita por un aviso firmado. En Órbita aparece en **Inventario y almacén → Ajustes de inventario** como **Pendiente de aprobar**, con un número propio (`AJ-0001`) y la diferencia de Stock de la que viene.
+
+<Captura web src="/img/plataforma-web/56-orbita-ajustes-pendientes.png" alt="Lista de ajustes de inventario pendientes en Órbita" pie="Órbita: ajustes pendientes" />
+
+Al abrir el ajuste se ven el producto, la bodega, la cantidad (entra o sale) y el motivo, el responsable y la justificación escritos en Stock. Quien tiene el permiso **Aprobar ajustes de inventario** puede:
+
+- **Aprobar y mover inventario:** registra el movimiento en la bodega. No se aprueba si deja la bodega en negativo.
+- **Rechazar:** con nota obligatoria. No mueve nada.
+
+<Captura web src="/img/plataforma-web/57-orbita-ajuste-detalle.png" alt="Detalle de un ajuste con Aprobar y Rechazar" pie="Órbita: aprobar o rechazar" />
+
+Si el producto (SKU) o la bodega no tienen equivalente en Órbita, el ajuste muestra el aviso y **no se puede aprobar**. Crea el producto o empareja la bodega, y luego pulsa **Revisar productos y bodegas**.
+
+El ajuste aprobado queda en el **kardex** de Órbita como «Ajuste de inventario», con su número y el saldo de la bodega. Un ajuste aprobado **no vuelve** a Stock, porque Stock ya lo tiene.
+
+<Captura web src="/img/plataforma-web/58-orbita-kardex.png" alt="Kardex de Órbita con el traslado y el ajuste" pie="Órbita: kardex" />
+
+## Desenlazar
+
+Se puede hacer desde Stock (Integraciones → Órbita WMS → **Desenlazar**) o desde Órbita (tarjeta → **Desenlazar**):
+
+- Órbita deja de enviar sus movimientos y Stock deja de enviar ajustes.
+- La llave de enlace se revoca.
+- Stock vuelve a ser la fuente principal: Parámetros de la cuenta se desbloquea y la sincronización con Siigo se reanuda si está configurada.
+- Los documentos y los ajustes ya recibidos se conservan.
+
+Para volver a enlazar, genera una llave nueva en Stock.
