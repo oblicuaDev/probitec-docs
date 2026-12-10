@@ -21,9 +21,11 @@ Cuando el cliente tiene un WMS (por ejemplo, el de Oblicua), los dos sistemas se
 | Fuente principal | Qué pasa |
 |---|---|
 | **Oblicua Stock** | Los documentos (facturas, notas crédito, compras, ajustes) siguen llegando de Siigo. El WMS consulta la API y recibe los avisos. |
-| **El WMS** | La [sincronización con Siigo](/docs/plataforma-web/sincronizacion) se **suspende**, también la nocturna. Las compras, ventas, traslados y productos llegan del WMS por la API. En [Ajustes de inventario](/docs/plataforma-web/ajustes-de-inventario), «Registrar también en Siigo» queda desmarcado por defecto: el WMS recibe el ajuste y lo lleva a la contabilidad. |
+| **El WMS** | La [sincronización con Siigo](/docs/plataforma-web/sincronizacion) se **suspende**, también la nocturna. Las compras, ventas, traslados y productos llegan del WMS por la API. En [Ajustes de inventario](/docs/plataforma-web/ajustes-de-inventario), «Registrar también en Siigo» queda desmarcado y bloqueado: el WMS recibe el ajuste y lo lleva a la contabilidad. |
 
 Así no se integra dos veces lo mismo (Siigo y el WMS a la vez), lo que duplicaría los movimientos.
+
+Con la cuenta **enlazada con Órbita** ([Integraciones → Órbita WMS](/docs/plataforma-web/integraciones#órbita-wms)), la fuente principal queda fija en **El WMS** y esta sección no se puede cambiar. Para volver a Oblicua Stock hay que desenlazar la cuenta.
 
 ## Orígenes de conteo
 

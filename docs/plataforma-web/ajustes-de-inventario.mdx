@@ -9,6 +9,10 @@ import { Captura } from '@site/src/components/Captura';
 
 Se usa para la parte de una diferencia que **no pudo** sustentarse con facturas, notas crédito, compras, ajustes de Siigo, notas de ensamble o traslados (el **saldo**), y hay que corregir el inventario. El ajuste se puede registrar también en Siigo.
 
+:::info Con la cuenta enlazada con Órbita
+Si la empresa está [enlazada con Órbita WMS](/docs/plataforma-web/integraciones#órbita-wms), el ajuste **no** va a Siigo: llega a Órbita **pendiente de aprobar**, y Órbita mueve su inventario cuando alguien lo aprueba allá. La casilla «Registrar también en Siigo» aparece bloqueada.
+:::
+
 :::info El ajuste es por el saldo
 El ajuste cubre **solo el saldo**: la diferencia menos lo que ya está cubierto con soportes (ver [Conciliar con varios soportes](/docs/plataforma-web/gestion-de-diferencias#conciliar-con-varios-soportes)). Ejemplo: diferencia **+15**, soportes por **−5** (5 facturas de venta) y no aparece la factura de compra → el saldo es **+20** y el ajuste es por +20. Si la diferencia ya está cubierta (saldo 0), no hay nada que ajustar.
 :::

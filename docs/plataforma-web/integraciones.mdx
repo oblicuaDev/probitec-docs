@@ -1,18 +1,47 @@
 ---
 sidebar_position: 10.6
-title: Integraciones (Siigo, webhooks y API)
+title: Integraciones (Órbita WMS, Siigo, webhooks y API)
 ---
 
-# Integraciones (Siigo, webhooks y API)
+import { Captura } from '@site/src/components/Captura';
 
-Conecta Oblicua Stock con otros sistemas: Siigo, el WMS de Oblicua o el software del cliente. Está en **Configuración → Integraciones** y **solo el Administrador** la ve. Cada empresa tiene su propia conexión con Siigo, sus llaves y sus webhooks.
+# Integraciones (Órbita WMS, Siigo, webhooks y API)
 
+Conecta Oblicua Stock con otros sistemas: Órbita (el WMS de Oblicua), Siigo o el software del cliente. Está en **Configuración → Integraciones** y **solo el Administrador** la ve. Cada empresa tiene su propia conexión con Siigo, sus llaves y sus webhooks.
+
+- **Órbita WMS**: enlace de la cuenta con Órbita. Órbita pasa a ser la fuente principal del inventario.
 - **Siigo**: usuario y access key de la API de Siigo de la empresa, y sus parámetros contables.
 
 - **Webhooks**: Oblicua Stock avisa al otro sistema cuando pasa algo. Envía un mensaje firmado con los datos del conteo, la diferencia, el ajuste o el documento.
 - **API**: el otro sistema consulta existencias, conteos y diferencias, y registra compras, ventas, recepciones y traslados, que la [conciliación](/docs/plataforma-web/gestion-de-diferencias#conciliar-con-varios-soportes) usa como soportes.
 
-Las pestañas dependen de los [módulos](/docs/empresas-y-modulos) de la empresa: **Siigo** aparece con Sincronización Siigo o Escritura en Siigo, y las de webhooks y API con el módulo **API y webhooks**. Sin ninguno, la pantalla indica que no hay integraciones contratadas.
+Las pestañas dependen de los [módulos](/docs/empresas-y-modulos) de la empresa: **Órbita WMS** aparece con el módulo Enlace con Órbita WMS, **Siigo** aparece con Sincronización Siigo o Escritura en Siigo, y las de webhooks y API con el módulo **API y webhooks**. Sin ninguno, la pantalla indica que no hay integraciones contratadas.
+
+## Órbita WMS
+
+Enlaza la cuenta de Oblicua Stock con la cuenta de la misma empresa en **Órbita**. Con la cuenta enlazada:
+
+- **Órbita es la fuente principal del inventario.** Sus recepciones, despachos de pedidos, traslados y devoluciones llegan solos a Oblicua Stock como documentos (número `ORB-…`), y la [conciliación](/docs/plataforma-web/gestion-de-diferencias) los usa como soportes.
+- Cada **ajuste** que se registre en una diferencia ([Ajustes de inventario](/docs/plataforma-web/ajustes-de-inventario)) llega a Órbita **pendiente de aprobar**. Órbita mueve su inventario solo cuando alguien lo aprueba allá.
+- Oblicua Stock **deja de sincronizar y de escribir en Siigo**: Órbita es la que se integra con la contabilidad. La [fuente principal](/docs/plataforma-web/parametros-de-la-cuenta#integración-con-wms) queda fija en «El WMS» mientras dure el enlace.
+- Los productos se cruzan por **código** (el SKU en Órbita). Las bodegas se emparejan en Órbita; las que tienen el mismo código o nombre se emparejan solas.
+
+### Enlazar
+
+1. En **Órbita WMS**, pulsa **«Generar llave de enlace»**. La llave (empieza por `ostk_`) **solo se muestra una vez**: cópiala.
+2. En Órbita: **Configuración general → Integraciones → Oblicua Stock → Enlazar**, pega la llave y confirma.
+3. En Órbita, revisa **Bodegas** y empareja las que no se emparejaron solas.
+
+<Captura web src="/img/plataforma-web/50-orbita-llave-de-enlace.png" alt="Pestaña Órbita WMS con la llave de enlace recién generada" pie="La llave de enlace se muestra una sola vez" />
+
+Al enlazar, la pestaña muestra **Enlazada**, la cuenta de Órbita, la fecha del enlace, la última conexión de Órbita y si el envío de ajustes está activo.
+
+<Captura web src="/img/plataforma-web/51-orbita-enlazada.png" alt="Pestaña Órbita WMS con la cuenta enlazada" pie="Cuenta enlazada con Órbita" />
+
+- **Generar llave nueva** revoca la llave actual. Órbita deja de sincronizar hasta que se pegue la nueva allá.
+- **Desenlazar** (o «Revocar llave» si aún no se usó) apaga el envío de ajustes, revoca la llave y devuelve la fuente principal a Oblicua Stock. La sincronización con Siigo se reanuda si la empresa la tiene configurada. También se puede desenlazar desde Órbita.
+
+La llave de enlace no aparece en **Llaves de la API**: solo sirve para el enlace y tiene permisos fijos.
 
 ## Siigo
 
