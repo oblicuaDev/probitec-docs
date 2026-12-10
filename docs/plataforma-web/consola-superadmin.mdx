@@ -1,0 +1,35 @@
+---
+sidebar_position: 13
+title: Consola del superadmin (Oblicua)
+---
+
+import { Captura } from '@site/src/components/Captura';
+
+# Consola del superadmin (Oblicua)
+
+Pantalla **solo para el equipo de Oblicua**. Al iniciar sesión, un superadmin llega directo a esta consola, fuera de cualquier empresa. Desde aquí se crean las empresas cliente, se activan sus [módulos](/docs/empresas-y-modulos) y se administran sus usuarios. Cada acción queda en la [Auditoría](/docs/plataforma-web/auditoria) de la empresa afectada.
+
+<Captura web src="/img/plataforma-web/40-superadmin-empresas.png" alt="Lista de empresas con su estado, usuarios y módulos, y el panel de módulos de una empresa" pie="Consola del superadmin" />
+
+## Lista de empresas
+
+Cada fila muestra nombre e identificador, NIT, plan, estado (**Activa** o **Suspendida**), usuarios activos, módulos contratados y fecha del último conteo. Si una empresa se quedó sin administrador activo aparece **«sin admin»**.
+
+- **Administrar** abre el panel de la empresa.
+- **Entrar** abre la consola de la empresa en **modo soporte** (solo lectura). Para salir, **«Volver a la consola»** en el aviso amarillo, o **«← Consola superadmin»** en el selector de empresa.
+
+## Crear una empresa
+
+1. Pulsa **«Nueva empresa»**.
+2. Escribe el nombre. El **identificador** (slug) se propone solo; admite minúsculas, números y guiones y no se puede repetir.
+3. Completa NIT y plan, y marca los módulos contratados. **Conteos** siempre queda activo.
+4. Escribe nombre y correo del **primer administrador**.
+5. Pulsa **«Crear empresa»**.
+
+Si el correo no tenía cuenta, aparece su **contraseña temporal**: cópiala en ese momento y entrégala por un canal seguro, porque no se vuelve a mostrar. Si el correo ya tenía cuenta (por ejemplo, en otra empresa), solo se le da acceso a la nueva y entra con su contraseña de siempre.
+
+## Panel de una empresa
+
+- **Módulos**: activa o desactiva cada módulo con su casilla. El cambio aplica de inmediato para los usuarios de la empresa.
+- **Usuarios**: agrega personas, cambia su rol o estado en esta empresa y genera contraseñas temporales. La empresa siempre debe conservar al menos un administrador activo.
+- **Datos y estado**: nombre, NIT y plan. **«Suspender empresa»** corta el acceso de todos sus usuarios, la API y la sincronización nocturna con Siigo; **«Reactivar empresa»** lo devuelve. Los datos se conservan.

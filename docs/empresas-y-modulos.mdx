@@ -1,0 +1,44 @@
+---
+sidebar_position: 3.5
+title: Empresas y módulos
+---
+
+import { Captura } from '@site/src/components/Captura';
+
+# Empresas y módulos
+
+Oblicua Stock atiende a **varias empresas** en la misma plataforma. Cada empresa tiene sus propios datos: bodegas, productos, etiquetas, conteos, diferencias, ajustes, usuarios, conexión con Siigo, llaves de la API y webhooks. Nadie ve los datos de otra empresa, y el servidor lo garantiza aunque alguien intentara saltarse la pantalla.
+
+## Una persona, varias empresas
+
+Una misma cuenta (un correo) puede pertenecer a varias empresas, con un **rol distinto en cada una**. Por ejemplo, Supervisor en una empresa y Auditor en otra.
+
+- Al iniciar sesión se entra a la **última empresa** que se usó.
+- Si la persona pertenece a más de una, arriba a la derecha aparece el **selector de empresa**. Al cambiar de empresa, la consola se recarga con los datos, el menú y el rol de la empresa elegida.
+- Si la cuenta no tiene ninguna empresa activa (fue desactivada en todas, o la empresa está suspendida), aparece el aviso **«Sin empresa activa»** y solo se puede cerrar sesión.
+
+## Módulos
+
+Oblicua activa para cada empresa los **módulos** que contrató. Lo que no está contratado **no aparece en el menú** y el servidor rechaza sus operaciones.
+
+| Módulo | Qué habilita |
+|---|---|
+| **Conteos** (básico, siempre activo) | Conteos con RFID, código de barras y manual, Consulta de existencias, Detalle, Historial y Diferencias (ver). |
+| **Conciliación** | Conciliar diferencias con soportes, validación documental, ajustes de inventario y cierre de conteos. |
+| **Inventario inicial** | Carga del inventario inicial por Excel. |
+| **Traslados** | Traslados entre bodegas. |
+| **Notas de ensamble** | Registro y anulación de notas de ensamble. |
+| **Sincronización Siigo** | Lectura de productos, documentos y movimientos desde Siigo, y la pantalla de Sincronización. |
+| **Escritura en Siigo** | Registro de ajustes y traslados como comprobantes en Siigo. |
+| **API y webhooks** | Llaves de la API y webhooks en [Integraciones](/docs/plataforma-web/integraciones). |
+| **Enlace con Órbita WMS** | Conexión de la cuenta con el WMS de Oblicua (próximamente). |
+
+Lo que puede hacer cada persona es la combinación de **su rol en la empresa** ([Roles y permisos](/docs/roles-y-permisos)) y **los módulos de la empresa**. Si un módulo se desactiva, sus datos se conservan y vuelven a verse al reactivarlo.
+
+Para contratar o quitar un módulo, el administrador de la empresa escribe al soporte de Oblicua.
+
+## Soporte de Oblicua
+
+El equipo de Oblicua administra las empresas desde la [consola del superadmin](/docs/plataforma-web/consola-superadmin). Cuando necesita revisar algo dentro de una empresa, entra en **modo soporte**: solo lectura, con un aviso amarillo permanente arriba de la consola, y el ingreso queda registrado en la [Auditoría](/docs/plataforma-web/auditoria) de la empresa.
+
+<Captura web src="/img/plataforma-web/41-modo-soporte.png" alt="Consola de una empresa en modo soporte, con el aviso amarillo de solo lectura" pie="Modo soporte" />

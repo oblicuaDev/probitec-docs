@@ -7,7 +7,9 @@ import { Captura } from '@site/src/components/Captura';
 
 # Usuarios
 
-Listado de las personas con acceso: nombre, correo, rol, estado (Activo/Inactivo) y último acceso, con filtros **Todos / Activos / Inactivos**. Lo que puede hacer cada rol está en [Roles y permisos](/docs/roles-y-permisos).
+Listado de las personas con acceso **a la empresa activa**: nombre, correo, rol, estado (Activo/Inactivo) y último acceso, con filtros **Todos / Activos / Inactivos**. Lo que puede hacer cada rol está en [Roles y permisos](/docs/roles-y-permisos).
+
+El rol y el estado son **de esta empresa**: una persona que también usa otra empresa puede tener allí otro rol (ver [Empresas y módulos](/docs/empresas-y-modulos)).
 
 Solo el **Administrador** puede gestionar usuarios.
 
@@ -22,14 +24,16 @@ Solo el **Administrador** puede gestionar usuarios.
 
 <Captura web src="/img/plataforma-web/14-nuevo-usuario.png" alt="Formulario de nuevo usuario" pie="Nuevo usuario" />
 
-Arriba de la tabla aparece la **contraseña temporal** del nuevo usuario. **Cópiala en ese momento**: no se vuelve a mostrar. Con **"Copiar todo"** se copian juntas todas las que se generaron en la sesión, listas para entregarlas por un canal seguro. Cada persona puede cambiar la suya con «¿Olvidaste tu contraseña?».
+Si el correo **ya tiene cuenta** en Oblicua Stock (porque usa otra empresa), no se crea una cuenta nueva: se le da acceso a esta empresa con el rol elegido y entra con su contraseña de siempre. Un aviso lo indica.
+
+Si la cuenta es nueva, arriba de la tabla aparece la **contraseña temporal** del nuevo usuario. **Cópiala en ese momento**: no se vuelve a mostrar. Con **"Copiar todo"** se copian juntas todas las que se generaron en la sesión, listas para entregarlas por un canal seguro. Cada persona puede cambiar la suya con «¿Olvidaste tu contraseña?».
 
 ## Cambiar rol, desactivar, nueva contraseña
 
 En cada fila:
 
 - **Rol**: se cambia directamente desde la lista desplegable. Junto al rol aparece una etiqueta **"Acceso móvil"** o **"Sin acceso móvil"**: indica si ese rol puede entrar a la app del lector (Administrador, Supervisor y Bodega sí; Conciliador y Auditor solo consultan desde la web). La misma etiqueta aparece al elegir el rol de un usuario nuevo.
-- **Llave**: genera una nueva contraseña temporal (la anterior deja de funcionar).
-- **Desactivar / Reactivar**: un usuario inactivo no puede iniciar sesión ni en la web ni en la app. Su historial se conserva.
+- **Llave**: genera una nueva contraseña temporal (la anterior deja de funcionar). Si la persona también usa otras empresas, el administrador no puede cambiarle la contraseña: lo hace ella misma con «¿Olvidaste tu contraseña?» o el soporte de Oblicua.
+- **Desactivar / Reactivar**: un usuario inactivo ya no puede entrar **a esta empresa**, ni en la web ni en la app. Si usa otras empresas, conserva el acceso a ellas. Su historial se conserva.
 
 Nadie puede cambiar su propio rol ni desactivarse a sí mismo. Todas estas acciones quedan en la [Auditoría](/docs/plataforma-web/auditoria).

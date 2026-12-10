@@ -1,16 +1,33 @@
 ---
 sidebar_position: 10.6
-title: Integraciones (webhooks y API)
+title: Integraciones (Siigo, webhooks y API)
 ---
 
-# Integraciones (webhooks y API)
+# Integraciones (Siigo, webhooks y API)
 
-Conecta Oblicua Stock con otros sistemas, como el WMS de Oblicua o el software del cliente. Está en **Configuración → Integraciones** y **solo el Administrador** la ve. Funciona igual que en Oblicua CRM.
+Conecta Oblicua Stock con otros sistemas: Siigo, el WMS de Oblicua o el software del cliente. Está en **Configuración → Integraciones** y **solo el Administrador** la ve. Cada empresa tiene su propia conexión con Siigo, sus llaves y sus webhooks.
+
+- **Siigo**: usuario y access key de la API de Siigo de la empresa, y sus parámetros contables.
 
 - **Webhooks**: Oblicua Stock avisa al otro sistema cuando pasa algo. Envía un mensaje firmado con los datos del conteo, la diferencia, el ajuste o el documento.
 - **API**: el otro sistema consulta existencias, conteos y diferencias, y registra compras, ventas, recepciones y traslados, que la [conciliación](/docs/plataforma-web/gestion-de-diferencias#conciliar-con-varios-soportes) usa como soportes.
 
-La pantalla tiene cuatro pestañas.
+Las pestañas dependen de los [módulos](/docs/empresas-y-modulos) de la empresa: **Siigo** aparece con Sincronización Siigo o Escritura en Siigo, y las de webhooks y API con el módulo **API y webhooks**. Sin ninguno, la pantalla indica que no hay integraciones contratadas.
+
+## Siigo
+
+**Conexión con Siigo**: escribe el **usuario de la API** y la **access key** (en Siigo: Alianzas → Mi credencial de API) y pulsa **«Guardar y probar»**. La llave se guarda cifrada y no se vuelve a mostrar; para cambiarla, escribe una nueva.
+
+- **Probar conexión** verifica las credenciales guardadas. La fecha y el resultado de la última prueba quedan a la vista.
+- **Quitar credenciales** desconecta la empresa de Siigo: la sincronización y los ajustes en Siigo dejan de funcionar.
+
+**Parámetros contables**, usados al registrar ajustes y traslados en Siigo:
+
+- **NIT del tercero** de los comprobantes;
+- **cuenta de contrapartida** (código PUC, solo números);
+- **producto de prueba** para los ajustes de prueba.
+
+Con credenciales y el módulo Sincronización Siigo activo, la empresa se sincroniza cada noche de forma automática.
 
 ## Webhooks
 
