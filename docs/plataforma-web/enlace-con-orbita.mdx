@@ -40,8 +40,36 @@ Pulsa **Enlazar**, pega la llave y confirma. Órbita comprueba la llave con Stoc
 
 <Captura web src="/img/plataforma-web/53-orbita-tarjeta-enlazada.png" alt="Tarjeta Oblicua Stock enlazada" pie="Órbita: cuenta enlazada" />
 
-Botones de la tarjeta:
+### Paso 2: traer el catálogo de Órbita a Stock
 
+Con el enlace, Órbita es la fuente principal también del **catálogo**. Al enlazar se abre **«Traer el catálogo de Órbita a Oblicua Stock»**: Órbita compara sus bodegas y productos con los de Stock (sin cambiar nada todavía) y muestra un resumen.
+
+<Captura web src="/img/plataforma-web/59-orbita-paso2-catalogo.png" alt="Resumen del catálogo antes de llevarlo a Stock" pie="Órbita: paso 2 (en esta cuenta Stock ya tenía 2 bodegas y 2 productos; si Stock está vacío, todo aparece en «Se crean»)" />
+
+| Columna | Qué significa |
+|---|---|
+| **En Órbita** | Bodegas y productos activos de Órbita (incluye las bodegas virtuales: bajas, garantías… porque también guardan inventario). |
+| **Ya en Stock** | Los que Stock ya tiene con el mismo código (código de bodega; SKU = código de producto). |
+| **Se crean** | Los que faltan en Stock. |
+| **Se actualizan** | Los que existen con otro nombre o marca: **gana Órbita**. |
+| **Solo en Stock** | Los que existen en Stock y no en Órbita. **No se borran**: quedan marcados «no está en Órbita» para revisarlos. |
+
+Reglas:
+
+- Lo propio de Stock **no se toca**: etiquetas RFID, EPC, «se cuenta con RFID», unidades por empaque.
+- **Existencias como inventario inicial** (casilla): las cantidades actuales de Órbita se cargan como inventario inicial de Stock **una sola vez**, y solo en bodegas de Stock que todavía no tengan inventario inicial ni conteos cerrados. Las demás se respetan y el resumen las nombra. Después, el inventario cambia con los movimientos que viajan entre los dos.
+- **Más tarde** cierra sin cambiar nada; el botón **Catálogo** de la tarjeta vuelve a abrir este paso cuando quieras (por ejemplo, para revisar lo que quedó «solo en Stock»).
+- Después de la primera vez, **cada producto o bodega que se cree o edite en Órbita llega solo a Stock** (con el envío automático de cada minuto, antes que los movimientos).
+- Las bodegas nuevas en Stock quedan emparejadas solas con la bodega de Órbita del mismo código.
+
+En Stock, la pestaña Órbita WMS muestra cuándo llegó el catálogo y, si hay productos o bodegas «solo en Stock», un aviso con el botón **Ver cuáles**.
+
+<Captura web src="/img/plataforma-web/60-stock-catalogo-recibido.png" alt="Pestaña Órbita WMS de Stock con el catálogo recibido" pie="Stock: catálogo recibido de Órbita" />
+
+### Botones de la tarjeta
+
+
+- **Catálogo:** vuelve a comparar y traer el catálogo (paso 2).
 - **Bodegas:** empareja cada bodega de Órbita con la de Stock. Los movimientos de una bodega **sin pareja** no se envían: quedan con error hasta que se le asigne una, y entonces se reintentan solos.
 - **Enviar ahora:** envía de inmediato lo pendiente, sin esperar al envío automático.
 - **Reintentar:** aparece si hay envíos con error.
